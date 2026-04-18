@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Me & Mom's Diner – Dallas' Home-Style Breakfast & Lunch</title>
+<meta name="description" content="Me & Mom's Diner in Dallas – Serving home-style breakfast & lunch since forever. Open 5:30 AM – 3:00 PM daily. Order for pickup online!"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Permanent+Marker&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --red: #C8132A;
+  --red-dark: #9B0E20;
+  --red-light: #E8253E;
+  --yellow: #F5C842;
+  --yellow-dark: #D4A820;
+  --cream: #FFF8F0;
+  --white: #FFFFFF;
+  --black: #1A1008;
+  --gray: #6B5E54;
+  --gray-light: #F0E8E0;
+  --checker-dark: #D4C5B8;
+  --shadow: 0 4px 24px rgba(26,16,8,0.13);
+  --shadow-lg: 0 8px 48px rgba(26,16,8,0.18);
+  --radius: 12px;
+  --font-display: 'Abril Fatface', serif;
+  --font-handwritten: 'Permanent Marker', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--black);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ===================== CHECKER UTILITY ===================== */
+.checker-bg {
+  background-image: repeating-conic-gradient(var(--checker-dark) 0% 25%, transparent 0% 50%);
+  background-size: 24px 24px;
+}
+.checker-sm {
+  background-image: repeating-conic-gradient(rgba(200,19,42,0.12) 0% 25%, transparent 0% 50%);
+  background-size: 16px 16px;
+}
+
+/* ===================== NAV ===================== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--red);
+  box-shadow: 0 3px 0 var(--red-dark), 0 6px 20px rgba(0,0,0,0.25);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.nav-logo {
+  font-family: var(--font-handwritten);
+  font-size: 1.4rem;
+  color: var(--yellow);
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.2); }
+.nav-order-btn {
+  background: var(--yellow) !important;
+  color: var(--red-dark) !important;
+  font-weight: 800 !important;
+}
+.nav-order-btn:hover { background: var(--yellow-dark) !important; }
+.nav-hours {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-hours .dot { width: 7px; height: 7px; border-radius: 50%; background: #6EE786; display: inline-block; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1A0808 0%, #3D0A10 50%, #1A0808 100%);
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  filter: saturate(1.2);
+}
+/* Fallback gradient pattern when no image */
+.hero-bg-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 50%, rgba(200,19,42,0.4) 0%, transparent 70%),
+    linear-gradient(135deg, #1A0808 0%, #2D0F0F 100%);
+}
+.hero-checker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background-image: repeating-conic-gradient(rgba(255,255,255,0.08) 0% 25%, transparent 0% 50%);
+  background-size: 32px 32px;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--yellow);
+  color: var(--red-dark);
+  font-family: var(--font-handwritten);
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  box-shadow: 3px 3px 0 var(--yellow-dark);
+  animation: slideDown 0.6s ease;
+}
+@keyframes slideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  color: var(--white);
+  line-height: 1.05;
+  max-width: 720px;
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 span { color: var(--yellow); }
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: rgba(255,255,255,0.85);
+  margin: 18px 0 32px;
+  max-width: 480px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--yellow);
+  color: var(--red-dark);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 16px 32px;
+  border-radius: 50px;
+  box-shadow: 0 6px 0 var(--yellow-dark), 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--yellow-dark), 0 14px 35px rgba(0,0,0,0.3); }
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--yellow-dark); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 15px 28px;
+  border-radius: 50px;
+  border: 2px solid rgba(255,255,255,0.5);
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+.hero-info {
+  display: flex;
+  gap: 32px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.hero-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.hero-info-item .icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ===================== SECTION SHARED ===================== */
+section { padding: 70px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: var(--font-handwritten);
+  color: var(--red);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--black);
+  line-height: 1.1;
+}
+.divider {
+  width: 60px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--red), var(--yellow));
+  border-radius: 3px;
+  margin: 16px 0 36px;
+}
+
+/* ===================== SPECIAL BANNER ===================== */
+.special-banner {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+  padding: 0;
+  overflow: hidden;
+}
+.special-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 90px;
+}
+.special-star {
+  font-size: 2.5rem;
+  animation: spin 8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.special-text strong {
+  font-family: var(--font-handwritten);
+  font-size: 1.1rem;
+  color: var(--yellow);
+  display: block;
+}
+.special-text p {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.special-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--yellow);
+}
+
+/* ===================== MENU ===================== */
+#menu { background: var(--white); }
+.menu-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.tab-btn {
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: 2px solid var(--checker-dark);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--gray);
+  font-family: var(--font-body);
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.menu-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 2px solid var(--gray-light);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--red);
+}
+.menu-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.menu-card h3 {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.menu-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--red);
+  white-space: nowrap;
+}
+.menu-card p {
+  font-size: 0.84rem;
+  color: var(--gray);
+  line-height: 1.5;
+}
+.menu-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--yellow);
+  color: var(--red-dark);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+
+/* ===================== ORDER FORM ===================== */
+#order {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+#order::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 24px, var(--yellow) 24px, var(--yellow) 48px);
+}
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-top: 10px;
+}
+.order-info {
+  position: sticky;
+  top: 80px;
+}
+.order-info-card {
+  background: var(--red);
+  border-radius: var(--radius);
+  padding: 28px;
+  color: var(--white);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.order-info-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+}
+.order-info-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+  color: var(--yellow);
+}
+.order-info-card p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 8px; }
+.order-info-card .info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.call-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--yellow);
+  color: var(--red-dark);
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 0 var(--yellow-dark);
+  font-family: var(--font-body);
+  text-decoration: none;
+}
+.call-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--yellow-dark); }
+.call-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--yellow-dark); }
+
+/* Form Styles */
+.order-form-wrap {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--gray-light);
+}
+.order-form-wrap h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+  color: var(--red);
+}
+.order-form-wrap > p {
+  font-size: 0.88rem;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+.form-group {
+  margin-bottom: 18px;
+}
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.83rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+.form-group label span { color: var(--red); }
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--checker-dark);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--black);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(200,19,42,0.12);
+  background: var(--white);
+}
+.form-control.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,19,42,0.15); }
+.error-msg {
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 4px;
+  display: none;
+}
+.error-msg.visible { display: block; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Item selector */
+.item-selector { border: 2px solid var(--checker-dark); border-radius: 8px; overflow: hidden; }
+.item-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gray-light);
+  transition: background 0.15s;
+}
+.item-row:last-child { border-bottom: none; }
+.item-row:hover { background: var(--cream); }
+.item-name { font-size: 0.88rem; font-weight: 700; }
+.item-name span { display: block; font-weight: 400; color: var(--gray); font-size: 0.78rem; }
+.item-price { color: var(--red); font-weight: 800; font-size: 0.88rem; white-space: nowrap; }
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--checker-dark);
+  background: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  line-height: 1;
+  color: var(--black);
+  font-family: var(--font-body);
+}
+.qty-btn:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+.qty-val { font-weight: 800; min-width: 18px; text-align: center; font-size: 0.95rem; }
+.order-summary {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  border: 2px solid var(--gray-light);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.order-summary .total { font-size: 1.1rem; color: var(--red); }
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 6px 0 var(--red-dark), 0 10px 30px rgba(200,19,42,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--red-dark), 0 14px 35px rgba(200,19,42,0.3); }
+.submit-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--red-dark); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.form-note { text-align: center; font-size: 0.78rem; color: var(--gray); margin-top: 12px; }
+
+/* ===================== THANK YOU SCREEN ===================== */
+.thank-you-screen {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.thank-you-screen.visible { display: block; }
+.ty-icon {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #6EE786, #2ECC71);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  margin: 0 auto 24px;
+  box-shadow: 0 6px 0 #27AE60, 0 10px 30px rgba(46,204,113,0.3);
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn { from{opacity:0;transform:scale(0.3)} to{opacity:1;transform:scale(1)} }
+.thank-you-screen h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+.thank-you-screen p { color: var(--gray); font-size: 1rem; max-width: 360px; margin: 0 auto 10px; }
+.ty-pickup {
+  background: var(--yellow);
+  color: var(--red-dark);
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 14px 28px;
+  border-radius: 50px;
+  display: inline-block;
+  margin: 20px 0;
+  box-shadow: 0 4px 0 var(--yellow-dark);
+}
+.ty-new-order {
+  background: transparent;
+  border: 2px solid var(--checker-dark);
+  color: var(--gray);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ty-new-order:hover { border-color: var(--red); color: var(--red); }
+
+/* ===================== LOCATION / HOURS ===================== */
+#location {
+  background: var(--white);
+}
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table tr td {
+  padding: 10px 0;
+  font-size: 0.92rem;
+  border-bottom: 1px dashed var(--gray-light);
+}
+.hours-table tr td:first-child { font-weight: 700; }
+.hours-table tr td:last-child { text-align: right; color: var(--red); font-weight: 700; }
+.hours-table tr.today td { color: var(--red); }
+.hours-table tr.today td:last-child { color: var(--red); }
+.badge-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #EDFAEF;
+  color: #1A7A35;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  border: 1.5px solid #A3E4B0;
+}
+.badge-open .dot { width: 7px; height: 7px; border-radius: 50%; background: #2ECC71; animation: pulse 2s infinite; }
+.address-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 2px solid var(--gray-light);
+  margin-bottom: 20px;
+}
+.address-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 10px; color: var(--red); }
+.address-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+.map-embed {
+  width: 100%;
+  height: 300px;
+  border-radius: var(--radius);
+  border: 3px solid var(--gray-light);
+  overflow: hidden;
+  background: var(--gray-light);
+  position: relative;
+}
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.map-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 20px;
+  text-align: center;
+}
+.map-placeholder .map-icon { font-size: 2.5rem; }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--black);
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 20px, var(--yellow) 20px, var(--yellow) 40px);
+}
+.footer-logo {
+  font-family: var(--font-handwritten);
+  font-size: 2rem;
+  color: var(--yellow);
+  margin-bottom: 10px;
+}
+footer p { color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+footer p a { color: rgba(255,255,255,0.7); font-weight: 700; }
+footer p a:hover { color: var(--yellow); }
+
+/* ===================== NOTIFICATION POPUP ===================== */
+.notif-popup {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid #2ECC71;
+  max-width: 300px;
+  z-index: 999;
+  display: none;
+  animation: slideUp 0.4s ease;
+}
+.notif-popup.visible { display: flex; gap: 12px; align-items: center; }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.notif-popup .notif-icon { font-size: 1.8rem; }
+.notif-popup h4 { font-weight: 800; font-size: 0.9rem; color: var(--black); }
+.notif-popup p { font-size: 0.78rem; color: var(--gray); }
+
+/* ===================== MOBILE NAV HAMBURGER ===================== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  background: var(--red-dark);
+  z-index: 99;
+  padding: 16px;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  display: block;
+  color: var(--white);
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.mobile-nav a:hover { background: rgba(255,255,255,0.1); }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .nav-links, .nav-hours { display: none; }
+  .hamburger { display: flex; }
+  .order-grid, .location-grid { grid-template-columns: 1fr; }
+  .order-info { position: static; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero { min-height: 70vh; }
+  .hero-info { gap: 16px; }
+  section { padding: 50px 20px; }
+  .special-inner { grid-template-columns: auto 1fr; }
+  .special-price { display: none; }
+}
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: 1fr; }
+  .order-form-wrap { padding: 22px 18px; }
+}
+
+/* ===================== SPINNER ===================== */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Me & Mom's Diner</div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#order" class="nav-order-btn">Order for Pickup →</a></li>
+    </ul>
+    <div class="nav-hours">
+      <span class="dot"></span> Open 5:30 AM – 3:00 PM
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#menu" onclick="closeMobileNav()">🍳 Menu</a>
+  <a href="#order" onclick="closeMobileNav()">📋 Order for Pickup</a>
+  <a href="#location" onclick="closeMobileNav()">📍 Location & Hours</a>
+  <a href="tel:+12146349989" onclick="closeMobileNav()">📞 Call Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-fallback"></div>
+  <!-- Replace the src below with an actual breakfast photo URL for production -->
+  <img class="hero-img"
+       src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1400&q=80&auto=format&fit=crop"
+       alt="Delicious breakfast platter at Me & Mom's Diner"
+       loading="eager"
+       onerror="this.style.display='none'"/>
+  <div class="hero-checker"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Serving Dallas Since Day One</div>
+    <h1>Dallas' Favorite<br/><span>Home-Style</span><br/>Breakfast & Lunch</h1>
+    <p class="hero-sub">Made fresh every morning with love — just like Mom used to make. Open early, served hot, gone by 3 PM.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">🥞 Order for Pickup</a>
+      <a href="tel:+12146349989" class="btn-secondary">📞 Call to Order</a>
+    </div>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <div class="icon">⏰</div>
+        <div>5:30 AM – 3:00 PM<br/>7 Days a Week</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="icon">📍</div>
+        <div>5057 Singleton Blvd<br/>Dallas, TX</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="icon">⚡</div>
+        <div>Quick Pickup<br/>Ready in 15–20 min</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY SPECIAL BANNER -->
+<div class="special-banner checker-sm">
+  <div class="special-inner">
+    <div class="special-star">⭐</div>
+    <div class="special-text">
+      <strong>Today's Daily Special</strong>
+      <p>Chicken Fried Steak with 2 eggs, biscuit & gravy, and hash browns — all-in-one plate!</p>
+    </div>
+    <div class="special-price">$11.99</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="section-label">What We're Cookin'</div>
+    <h2 class="section-title">Our Menu</h2>
+    <div class="divider"></div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('breakfast', this)">🥚 Breakfast</button>
+      <button class="tab-btn" onclick="showTab('lunch', this)">🥪 Lunch</button>
+      <button class="tab-btn" onclick="showTab('sides', this)">🍟 Sides</button>
+      <button class="tab-btn" onclick="showTab('drinks', this)">☕ Drinks</button>
+    </div>
+
+    <!-- BREAKFAST -->
+    <div id="tab-breakfast" class="menu-panel active">
+      <div class="menu-grid" id="grid-breakfast"></div>
+    </div>
+    <!-- LUNCH -->
+    <div id="tab-lunch" class="menu-panel">
+      <div class="menu-grid" id="grid-lunch"></div>
+    </div>
+    <!-- SIDES -->
+    <div id="tab-sides" class="menu-panel">
+      <div class="menu-grid" id="grid-sides"></div>
+    </div>
+    <!-- DRINKS -->
+    <div id="tab-drinks" class="menu-panel">
+      <div class="menu-grid" id="grid-drinks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="section-inner">
+    <div class="section-label">Skip the Wait</div>
+    <h2 class="section-title">Order for Pickup</h2>
+    <div class="divider"></div>
+
+    <div class="order-grid">
+      <!-- LEFT: Info -->
+      <div class="order-info">
+        <div class="order-info-card">
+          <h3>Pickup Info</h3>
+          <div class="info-row">⏰ Open 5:30 AM – 3:00 PM</div>
+          <div class="info-row">📍 5057 Singleton Blvd, Dallas TX</div>
+          <p style="margin-top:12px;opacity:0.8">Orders are typically ready in <strong>15–20 minutes</strong>. We'll call you if there's a question about your order.</p>
+        </div>
+        <a href="tel:+12146349989" class="call-btn">
+          📞 One-Tap Call to Order
+        </a>
+        <p style="text-align:center;font-size:0.78rem;color:var(--gray);margin-top:10px;">Prefer to order by phone? We love hearing from you!</p>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="order-form-wrap" id="formWrap">
+        <h2>Place Your Order</h2>
+        <p>Fill out the form below and we'll have it fresh and ready when you arrive.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="custName">Your Name <span>*</span></label>
+            <input type="text" id="custName" class="form-control" placeholder="Jane Smith" autocomplete="name"/>
+            <div class="error-msg" id="nameErr">Please enter your name.</div>
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Phone Number <span>*</span></label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="(214) 555-0123" autocomplete="tel"/>
+            <div class="error-msg" id="phoneErr">Please enter a valid 10-digit phone number.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Items & Quantity <span>*</span></label>
+          <div class="item-selector" id="itemSelector"></div>
+          <div class="error-msg" id="itemErr">Please select at least one item.</div>
+        </div>
+
+        <div class="order-summary" id="orderSummary" style="display:none">
+          <span id="summaryText"></span>
+          <span class="total" id="summaryTotal"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pickupTime">Pickup Time <span>*</span></label>
+            <input type="time" id="pickupTime" class="form-control" min="05:30" max="14:45"/>
+            <div class="error-msg" id="timeErr">Please select a pickup time between 5:30 AM and 2:45 PM.</div>
+          </div>
+          <div class="form-group">
+            <label for="pickupDate">Pickup Date <span>*</span></label>
+            <input type="date" id="pickupDate" class="form-control"/>
+            <div class="error-msg" id="dateErr">Please select today or a future date.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="specialInstr">Special Instructions</label>
+          <textarea id="specialInstr" class="form-control" rows="3" placeholder="e.g., No onions on the burger, extra syrup on the pancakes, egg whites only..."></textarea>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" type="button" onclick="submitOrder()">
+          🍳 Place My Pickup Order
+        </button>
+        <p class="form-note">🔒 Your info is only used to fulfill your order. We never spam!</p>
+      </div>
+
+      <!-- Thank You Screen -->
+      <div class="thank-you-screen" id="thankYouScreen">
+        <div class="ty-icon">✓</div>
+        <h2>Order Received!</h2>
+        <p>Thanks, <strong id="tyName"></strong>! We got your order and we're firing up the grill right now.</p>
+        <div class="ty-pickup" id="tyPickup">Ready by [Time]</div>
+        <p style="font-size:0.84rem">We'll call <strong id="tyPhone"></strong> if we have any questions. See you soon! 🤠</p>
+        <br/>
+        <button class="ty-new-order" onclick="resetForm()">Place Another Order</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION & HOURS -->
+<section id="location">
+  <div class="section-inner">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Location & Hours</h2>
+    <div class="divider"></div>
+    <div class="location-grid">
+      <div>
+        <div class="badge-open"><span class="dot"></span> We're Open Early!</div>
+        <table class="hours-table">
+          <tbody id="hoursTable"></tbody>
+        </table>
+        <br/>
+        <div class="address-card">
+          <h3>📍 Come Find Us</h3>
+          <p>
+            <strong>Me & Mom's Diner</strong><br/>
+            5057 Singleton Blvd<br/>
+            Dallas, TX 75212<br/><br/>
+            <a href="https://maps.google.com/?q=5057+Singleton+Blvd+Dallas+TX" target="_blank" style="color:var(--red);font-weight:700;">Get Directions →</a>
+          </p>
+        </div>
+        <a href="tel:+12146349989" class="call-btn">
+          📞 Call: (214) 634-9989
+        </a>
+      </div>
+      <div>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.8!2d-96.8858!3d32.7767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e997b2fa13e0f%3A0x1!2s5057+Singleton+Blvd%2C+Dallas%2C+TX+75212!5e0!3m2!1sen!2sus!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Me & Mom's Diner location map">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="checker-bg">
+  <div class="footer-logo">Me & Mom's Diner</div>
+  <p>5057 Singleton Blvd · Dallas, TX 75212</p>
+  <p style="margin-top:6px">Open Daily 5:30 AM – 3:00 PM · <a href="tel:+12146349989">(214) 634-9989</a></p>
+  <p style="margin-top:16px;font-size:0.72rem">© <span id="footerYear"></span> Me & Mom's Diner · Made with ❤️ in Dallas</p>
+</footer>
+
+<!-- NOTIFICATION POPUP -->
+<div class="notif-popup" id="notifPopup">
+  <div class="notif-icon">📲</div>
+  <div>
+    <h4>Notification Sent!</h4>
+    <p>The diner received your order details via SMS.</p>
+  </div>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+// ===================== MENU DATA =====================
+// Owner: Edit the arrays below to update the menu anytime!
+const MENU = {
+  breakfast: [
+    { name: "Ham & Egg Taco", desc: "Fresh breakfast taco with ham and eggs", price: 1.00 },
+    { name: "Frijoles con Chorizo Taco", desc: "Traditional beans and chorizo breakfast taco", price: 1.00 },
+    { name: "Bacon & Egg Taco", desc: "Classic breakfast favorite", price: 1.50 },
+    { name: "Potato & Egg Taco", desc: "Hearty potato and egg breakfast taco", price: 1.25 },
+    { name: "Sausage & Egg Taco", desc: "Savory sausage and egg breakfast taco", price: 1.50 }
+  ],
+  lunch: [
+    { name: "Bacon Cheese Burger", desc: "Served with mustard, lettuce, tomato, and onion", price: 4.75, popular: true },
+    { name: "Cheese Burger", desc: "Classic beef patty with melted cheese", price: 4.10 },
+    { name: "Pork Chop Plate", desc: "Served with beans, rice, and homemade tortillas", price: 6.00, popular: true },
+    { name: "Beef Quesadillas", desc: "Served with beans and rice", price: 4.99 },
+    { name: "Lunch Special Plate", desc: "Daily rotating special with beans and rice", price: 5.50 }
+  ],
+  sides: [
+    { name: "Papas (Potatoes)", desc: "Side of seasoned breakfast potatoes", price: 1.75 },
+    { name: "Frijoles (Beans)", desc: "Side of house-made beans", price: 1.50 },
+    { name: "Extra Tortilla", desc: "Handmade flour or corn tortilla", price: 0.50 }
+  ],
+  drinks: [
+    { name: "Coke", desc: "Refreshing classic Coca-Cola", price: 1.00 },
+    { name: "Diet Drink", desc: "Assorted diet soda options", price: 1.00 },
+    { name: "Coffee", desc: "Hot brewed morning coffee", price: 1.25 }
+  ]
+};
+
+// ORDER FORM — items available for selection
+const ORDER_ITEMS = [
+  { id: "het", name: "Ham & Egg Taco", desc: "Breakfast Taco", price: 1.00 },
+  { id: "fct", name: "Frijoles con Chorizo Taco", desc: "Breakfast Taco", price: 1.00 },
+  { id: "bcb", name: "Bacon Cheese Burger", desc: "Lunch Special", price: 4.75 },
+  { id: "chb", name: "Cheese Burger", desc: "Lunch Special", price: 4.10 },
+  { id: "pcp", name: "Pork Chop Plate", desc: "With beans & rice", price: 6.00 },
+  { id: "bqd", name: "Beef Quesadillas", desc: "With beans & rice", price: 4.99 },
+  { id: "pps", name: "Papas (Side)", desc: "Seasoned potatoes", price: 1.75 },
+  { id: "fjs", name: "Frijoles (Side)", desc: "House beans", price: 1.50 },
+  { id: "cok", name: "Coke", desc: "Soft Drink", price: 1.00 },
+  { id: "cof", name: "Coffee", desc: "Hot Coffee", price: 1.25 }
+];
+
+const quantities = {};
+ORDER_ITEMS.forEach(i => quantities[i.id] = 0);
+
+// ===================== BUILD MENU =====================
+function renderMenu() {
+  Object.entries(MENU).forEach(([cat, items]) => {
+    const grid = document.getElementById(`grid-${cat}`);
+    if (!grid) return;
+    grid.innerHTML = items.map(item => `
+      <div class="menu-card">
+        ${item.badge ? `<div class="menu-badge">${item.badge}</div>` : ''}
+        <div class="menu-card-top">
+          <h3>${item.name} ${item.popular ? '⭐' : ''}</h3>
+          <div class="menu-price">$${item.price.toFixed(2)}</div>
+        </div>
+        <p>${item.desc}</p>
+      </div>
+    `).join('');
+  });
+}
+
+function showTab(cat, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${cat}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===================== BUILD ORDER ITEMS =====================
+function renderOrderItems() {
+  const sel = document.getElementById('itemSelector');
+  sel.innerHTML = ORDER_ITEMS.map(item => `
+    <div class="item-row">
+      <div class="item-name">${item.name}<span>${item.desc}</span></div>
+      <div class="item-price">$${item.price.toFixed(2)}</div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="Decrease">−</button>
+        <span class="qty-val" id="qty-${item.id}">0</span>
+        <button class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="Increase">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  quantities[id] = Math.max(0, (quantities[id] || 0) + delta);
+  document.getElementById(`qty-${id}`).textContent = quantities[id];
+  updateSummary();
+}
+
+function updateSummary() {
+  const selected = ORDER_ITEMS.filter(i => quantities[i.id] > 0);
+  const summary = document.getElementById('orderSummary');
+  const summaryText = document.getElementById('summaryText');
+  const summaryTotal = document.getElementById('summaryTotal');
+  if (selected.length === 0) {
+    summary.style.display = 'none';
+    return;
+  }
+  const total = selected.reduce((acc, i) => acc + i.price * quantities[i.id], 0);
+  const count = selected.reduce((acc, i) => acc + quantities[i.id], 0);
+  summaryText.textContent = `${count} item${count !== 1 ? 's' : ''} selected`;
+  summaryTotal.textContent = `Total: $${total.toFixed(2)}`;
+  summary.style.display = 'flex';
+}
+
+// ===================== HOURS TABLE =====================
+function renderHours() {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = new Date().getDay();
+  const tbody = document.getElementById('hoursTable');
+  tbody.innerHTML = days.map((d, i) => `
+    <tr class="${i === today ? 'today' : ''}">
+      <td>${d}${i === today ? ' (Today)' : ''}</td>
+      <td>5:30 AM – 3:00 PM</td>
+    </tr>
+  `).join('');
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+}
+
+// ===================== SET DEFAULT DATE/TIME =====================
+function setDefaultDateTime() {
+  const now = new Date();
+  const dateInput = document.getElementById('pickupDate');
+  const timeInput = document.getElementById('pickupTime');
+  // Default date = today
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth()+1).padStart(2,'0');
+  const dd = String(now.getDate()).padStart(2,'0');
+  dateInput.value = `${yyyy}-${mm}-${dd}`;
+  dateInput.min = `${yyyy}-${mm}-${dd}`;
+  // Default pickup time = now + 20 min, clamped to operating hours
+  now.setMinutes(now.getMinutes() + 20);
+  let h = now.getHours(), m = now.getMinutes();
+  if (h < 5 || (h === 5 && m < 30)) { h = 5; m = 30; }
+  if (h >= 15) { h = 14; m = 45; }
+  timeInput.value = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+
+// ===================== PHONE FORMATTING =====================
+document.addEventListener('DOMContentLoaded', () => {
+  const phoneInput = document.getElementById('custPhone');
+  phoneInput.addEventListener('input', function() {
+    let val = this.value.replace(/\D/g,'');
+    if (val.length > 10) val = val.slice(0,10);
+    if (val.length >= 7) {
+      this.value = `(${val.slice(0,3)}) ${val.slice(3,6)}-${val.slice(6)}`;
+    } else if (val.length >= 4) {
+      this.value = `(${val.slice(0,3)}) ${val.slice(3)}`;
+    } else if (val.length > 0) {
+      this.value = `(${val}`;
+    }
+  });
+});
+
+// ===================== FORM VALIDATION =====================
+function validateForm() {
+  let valid = true;
+  const name = document.getElementById('custName');
+  const phone = document.getElementById('custPhone');
+  const pickupTime = document.getElementById('pickupTime');
+  const pickupDate = document.getElementById('pickupDate');
+
+  // Name
+  if (!name.value.trim() || name.value.trim().length < 2) {
+    showErr(name, 'nameErr'); valid = false;
+  } else { clearErr(name, 'nameErr'); }
+
+  // Phone – must be 10 digits
+  const digits = phone.value.replace(/\D/g,'');
+  if (digits.length !== 10) {
+    showErr(phone, 'phoneErr'); valid = false;
+  } else { clearErr(phone, 'phoneErr'); }
+
+  // At least one item
+  const totalItems = Object.values(quantities).reduce((a,b) => a+b, 0);
+  const itemErr = document.getElementById('itemErr');
+  if (totalItems === 0) {
+    itemErr.classList.add('visible'); valid = false;
+  } else { itemErr.classList.remove('visible'); }
+
+  // Pickup time
+  if (!pickupTime.value) {
+    showErr(pickupTime, 'timeErr'); valid = false;
+  } else {
+    const [h,m] = pickupTime.value.split(':').map(Number);
+    const mins = h*60+m;
+    if (mins < 330 || mins > 885) { // 5:30 to 14:45
+      showErr(pickupTime, 'timeErr'); valid = false;
+    } else { clearErr(pickupTime, 'timeErr'); }
+  }
+
+  // Date
+  if (!pickupDate.value) {
+    showErr(pickupDate, 'dateErr'); valid = false;
+  } else { clearErr(pickupDate, 'dateErr'); }
+
+  return valid;
+}
+
+function showErr(input, errId) {
+  input.classList.add('error');
+  document.getElementById(errId).classList.add('visible');
+}
+function clearErr(input, errId) {
+  input.classList.remove('error');
+  document.getElementById(errId).classList.remove('visible');
+}
+
+// ===================== SUBMIT ORDER =====================
+async function submitOrder() {
+  if (!validateForm()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div> Sending your order...';
+
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const time = document.getElementById('pickupTime').value;
+  const date = document.getElementById('pickupDate').value;
+  const instructions = document.getElementById('specialInstr').value.trim();
+
+  const selectedItems = ORDER_ITEMS.filter(i => quantities[i.id] > 0)
+    .map(i => `${quantities[i.id]}x ${i.name} ($${(i.price * quantities[i.id]).toFixed(2)})`)
+    .join(', ');
+
+  const total = ORDER_ITEMS
+    .filter(i => quantities[i.id] > 0)
+    .reduce((acc, i) => acc + i.price * quantities[i.id], 0);
+
+  // Format pickup time for display
+  const [h, m] = time.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const displayH = h > 12 ? h - 12 : (h === 0 ? 12 : h);
+  const displayTime = `${displayH}:${String(m).padStart(2,'0')} ${ampm}`;
+
+  // ===================== SMS / NOTIFICATION INTEGRATION =====================
+  // To connect to Twilio or another SMS service, replace the block below.
+  // The message body is assembled here; POST it to your backend endpoint.
+  //
+  // Example (Twilio via your backend):
+  //   await fetch('/api/send-sms', {
+  //     method: 'POST',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify({ to: 'DINER_PHONE', message: smsBody })
+  //   });
+  //
+  // For a no-backend approach, use a service like Formspree, EmailJS,
+  // or Zapier webhooks to trigger Twilio when this form is submitted.
+
+  const smsBody = `🍳 NEW ORDER — Me & Mom's Diner
+
+Customer: ${name}
+Phone: ${phone}
+Pickup: ${displayTime} on ${date}
+
+Items:
+${selectedItems}
+
+Total: $${total.toFixed(2)}
+
+Notes: ${instructions || 'None'}
+
+— Sent via MeMomsDiner.com`;
+
+  // Simulate network delay (replace with real API call)
+  await new Promise(r => setTimeout(r, 1800));
+
+  // Log for development (remove in production)
+  console.log('=== ORDER SUBMITTED ===');
+  console.log(smsBody);
+
+  // ===================== SHOW SUCCESS =====================
+  document.getElementById('formWrap').style.display = 'none';
+  const ty = document.getElementById('thankYouScreen');
+  ty.classList.add('visible');
+  document.getElementById('tyName').textContent = name;
+  document.getElementById('tyPhone').textContent = phone;
+  document.getElementById('tyPickup').textContent = `🕐 Ready by ${displayTime}`;
+
+  // Show notification popup
+  const popup = document.getElementById('notifPopup');
+  popup.classList.add('visible');
+  setTimeout(() => popup.classList.remove('visible'), 5000);
+
+  // Scroll to success
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===================== RESET FORM =====================
+function resetForm() {
+  ORDER_ITEMS.forEach(i => quantities[i.id] = 0);
+  document.querySelectorAll('.qty-val').forEach(el => el.textContent = '0');
+  document.getElementById('custName').value = '';
+  document.getElementById('custPhone').value = '';
+  document.getElementById('specialInstr').value = '';
+  document.getElementById('orderSummary').style.display = 'none';
+  setDefaultDateTime();
+
+  document.getElementById('thankYouScreen').classList.remove('visible');
+  document.getElementById('formWrap').style.display = 'block';
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = false;
+  btn.innerHTML = '🍳 Place My Pickup Order';
+}
+
+// ===================== MOBILE NAV =====================
+document.getElementById('hamburgerBtn').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+// ===================== INIT =====================
+renderMenu();
+renderOrderItems();
+renderHours();
+setDefaultDateTime();
+</script>
+</body>
+</html>
